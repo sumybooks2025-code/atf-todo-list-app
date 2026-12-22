@@ -1,0 +1,13 @@
+{
+  "name": "atf-todo-list-app",
+  "version": "1.0.0",
+  "description": "ATF Warm-Up To-Do List Web Application",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
