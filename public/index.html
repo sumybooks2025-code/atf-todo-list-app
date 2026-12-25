@@ -1,18 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATF To-Do List</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ATF To-Do List — organise your work and keep track of what matters.">
+  <title>ATF To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/lists.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#lists-heading">Skip to my lists</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="ATF Tasks home">
+        <span class="brand-mark">A</span>
+        <span><strong>ATF Tasks</strong><small>Stay on track</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#tasks" aria-current="page"><span class="nav-icon">▦</span> My tasks</a>
+        <button class="nav-link" type="button" data-filter="today"><span class="nav-icon">◷</span> Due today</button>
+        <button class="nav-link" type="button" data-filter="completed"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><strong>Small steps add up.</strong><p>Focus on one task at a time. Progress is progress.</p></div>
+        <div class="user-card"><span class="avatar">U</span><span class="user-details"><strong>My workspace</strong><small>Personal tasks</small></span><button class="logout-button" id="logout-button" type="button">Log out</button></div>
+      </div>
+    </aside>
 
-    <main>
-        <h1>My To-Do Lists</h1>
-        <p>Welcome to the ATF To-Do List Application.</p>
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h1>My tasks<span class="heading-dot">.</span></h1></div>
+        <div class="topbar-date" id="today-label"></div>
+      </header>
+
+      <section class="task-panel lists-panel" style="margin-top:29px" aria-labelledby="lists-heading">
+        <div class="panel-heading"><div><h2 id="lists-heading" tabindex="-1">My lists</h2><p>Private unless you share them.</p></div></div>
+        <form class="list-edit" id="list-form"><input id="list-name" maxlength="60" placeholder="New list name" aria-label="New list name" required><button class="primary-button" type="submit">Create list</button></form>
+        <ul class="list-items" id="list-items"></ul>
+        <p class="welcome-copy hidden" id="lists-empty">No lists yet.</p>
+      </section>
+
+      <section class="welcome-row" aria-label="Task overview">
+        <div><p class="welcome-title">Make today count.</p><p class="welcome-copy">A clear plan makes the next step easier.</p></div>
+        <div class="progress-wrap"><div class="progress-meta"><span>Daily progress</span><strong id="progress-label">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><div><p>Total tasks</p><strong id="total-count">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>In progress</p><strong id="pending-count">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completed-count">0</strong></div></article>
+      </section>
+
+      <section class="task-panel" id="tasks">
+        <div class="panel-heading"><div><h2>Task list</h2><p>Keep your priorities close.</p></div><button class="primary-button" id="open-form-button" type="button"><span>＋</span> Add task</button></div>
+
+        <form class="task-form hidden" id="task-form">
+          <div class="form-heading"><div><h3 id="form-title">Create a task</h3><p>Add a few details to get started.</p></div><button class="icon-button" id="close-form-button" type="button" aria-label="Close form">×</button></div>
+          <label class="field-label" for="task-title">Task name</label>
+          <input id="task-title" name="title" type="text" maxlength="100" placeholder="e.g. Prepare project presentation" required>
+          <div class="form-row">
+            <div class="field-group"><label class="field-label" for="task-due">Due date</label><input id="task-due" name="dueDate" type="date"></div>
+            <div class="field-group"><label class="field-label" for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+          </div>
+          <div class="form-actions"><button class="secondary-button" id="cancel-form-button" type="button">Cancel</button><button class="primary-button" type="submit" id="save-task-button">Save task</button></div>
+        </form>
+
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label><div class="filter-tabs" role="group" aria-label="Filter tasks"><button class="filter-tab active" type="button" data-filter="all">All</button><button class="filter-tab" type="button" data-filter="pending">Pending</button><button class="filter-tab" type="button" data-filter="completed">Completed</button></div></div>
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state"><span class="empty-icon">✦</span><h3 id="empty-title">Nothing on your list yet</h3><p id="empty-copy">Add your first task and make a start.</p><button class="text-button" id="empty-add-button" type="button">＋ Create your first task</button></div>
+      </section>
+      <footer class="footer-note">Built for focus. One task at a time.</footer>
     </main>
-
-    <script src="script.js"></script>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
