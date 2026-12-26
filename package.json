@@ -1,12 +1,19 @@
 {
   "name": "atf-todo-list-app",
-  "version": "1.0.0",
-  "description": "ATF Warm-Up To-Do List Web Application",
+  "version": "1.1.0",
+  "description": "ATF To-Do List with secure user authentication",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js"
+    "prestart": "node scripts/setup.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
   },
+  "engines": { "node": ">=22" },
   "dependencies": {
-    "express": "^4.21.2"
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
   }
 }
