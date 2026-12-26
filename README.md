@@ -7,9 +7,10 @@ Sign up, create lists, add items and tick them off. Express, SQLite and server-s
 Needs Node.js 22 or newer.
 
 ```bash
-npm ci
 npm start
 ```
+
+The first run installs the dependencies, so it needs an internet connection.
 
 Open http://localhost:3001 and create an account. The database is created in `data/`.
 No configuration is needed locally.
