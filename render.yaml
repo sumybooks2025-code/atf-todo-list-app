@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: atf-todo
+    runtime: node
+    plan: starter            # paid: the free plan cannot keep the database
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api
+    disk:
+      name: atf-data
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATA_DIR
+        value: /opt/render/project/src/storage
+      - key: SESSION_SECRET
+        generateValue: true
